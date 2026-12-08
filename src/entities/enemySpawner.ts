@@ -12,9 +12,13 @@ export class EnemySpawner {
 	private spawnInterval: number = 1000;
 
 	constructor() {
-		const spawnSegment = 514 / 4;
-		for (let i = 0; i < 4; i++) {
-			this.spawnPoints.push({ x: 960, y: spawnSegment * (i + 1) });
+		const groundY = 514;
+		const topMargin = 32;
+		const spawnSegment = groundY / 4;
+		this.spawnPoints.push({ x: 960, y: spawnSegment + topMargin });
+		const spaceLeft = (groundY - this.spawnPoints[0].y) / 3
+		for (let i = 0; i < 3; i++) {
+			this.spawnPoints.push({ x: 960, y: this.spawnPoints[0].y + spaceLeft * (i + 1) });
 		}
 	}
 

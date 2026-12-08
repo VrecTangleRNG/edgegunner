@@ -42,7 +42,7 @@ export class MainmenuGameplay implements Types.Transition {
 			this.enemyPlatforms.push(Sprite.from("platform"));
 			container.addChild(this.enemyPlatforms[i]);
 			this.enemyPlatforms[i].x = background.width - this.enemyPlatforms[i].width;
-			this.enemyPlatforms[i].y = -this.enemyPlatforms[i].height - 8;
+			this.enemyPlatforms[i].y = -this.enemyPlatforms[i].height - 8;				// 8 as margin
 			this.animations.push(
 				toPoint(this.enemyPlatforms[i], {
 					x: this.enemyPlatforms[i].x,
